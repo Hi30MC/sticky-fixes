@@ -4,6 +4,7 @@ using MonoMod.Cil;
 using MonoMod.InlineRT;
 using MonoMod.Utils;
 using Quintessential;
+using StickyFixesUtil;
 using System;
 
 #pragma warning disable IDE1006
@@ -42,7 +43,7 @@ class patch_Sim
             instr => instr.MatchCallvirt("Sim", "GetAtomReference"),
             instr => instr.MatchLdloca(out atomReference)
         );
-        if (atomReference == 0) throw new SystemException("Origami: Failed to find atomReference stack position. If you are seeing this, scream at me (hi30), please!!!!");
+        if (atomReference == 0) throw new SystemException("Sticky Fixes: Failed to find atomReference stack position. If you are seeing this, scream at me (hi30), please!!!!");
 
         // go to ~ IL_16b5: `ldstr "om:indisposable"`
         cursor.TryGotoNext(MoveType.After,
@@ -62,16 +63,16 @@ class patch_Sim
 
         // call local method that does the rest of the logic :3
         TypeDefinition sim = MonoModRule.Modder.FindType("Sim").Resolve();
-        cursor.EmitCallvirt(sim.FindMethod("Origami_OnDisposal"));
+        cursor.EmitCallvirt(sim.FindMethod("StickyFixes_OnDisposal"));
     }
 
-    private static void Origami_OnDisposal(Sim sim, AtomReference trashedAtomReference) {
-        if (trashedAtomReference.atomType.Equals(StickyFixes.Atoms.dummy))
+    private static void StickyFixes_OnDisposal(Sim sim, AtomReference trashedAtomReference) {
+        if (API.DisposalErrorLUT.TryGetValue(trashedAtomReference.atomType, out string err_string))
         {
             SolutionEditorScreen p_ses = (SolutionEditorScreen) sim.solutionEditor;
             p_ses.HandleSimulationError(
                 ((patch_Sim)(object)sim).simDeltaTime,
-                StickyFixes.StickyFixes.Instance.Translate("parts.disposal_error"),
+                err_string,
                 [HexGrid.standardGrid.ToPixelCoords(trashedAtomReference.pos)]
             );
         }

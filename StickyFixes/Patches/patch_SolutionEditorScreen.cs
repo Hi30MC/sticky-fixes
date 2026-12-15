@@ -30,7 +30,7 @@ class patch_SolutionEditorScreen
         cursor.Index--;
         cursor.Remove();
         cursor.EmitLdarg1();
-        cursor.EmitCallvirt(ses.FindMethod("Origami_GetBoxHeight").Resolve()); // text height + 136
+        cursor.EmitCallvirt(ses.FindMethod("StickyFixes_GetBoxHeight").Resolve()); // text height + 136
 
         // go to ~IL_00a8: `TextureRenderer.Render(..., bounds.Min + new Vector2(21f, 120f));`. Change 120f
         cursor.TryGotoNext(MoveType.After,
@@ -41,7 +41,7 @@ class patch_SolutionEditorScreen
         cursor.Index--;
         cursor.Remove();
         cursor.EmitLdarg1();
-        cursor.EmitCallvirt(ses.FindMethod("Origami_GetBarOffset").Resolve()); // (text_height + 136) - 40
+        cursor.EmitCallvirt(ses.FindMethod("StickyFixes_GetBarOffset").Resolve()); // (text_height + 136) - 40
 
         // go to ~IL_00de: `TextureRenderer.RenderText(..., bounds.Center + new Vector2(-2f, 50f), ...)`. Change 50f
         cursor.TryGotoNext(MoveType.After,
@@ -52,28 +52,28 @@ class patch_SolutionEditorScreen
         cursor.Index--;
         cursor.Remove();
         cursor.EmitLdarg1();
-        cursor.EmitCallvirt(ses.FindMethod("Origami_GetErrorTextOffset").Resolve()); // (text_height + 136) / 2 - 30
+        cursor.EmitCallvirt(ses.FindMethod("StickyFixes_GetErrorTextOffset").Resolve()); // (text_height + 136) / 2 - 30
     }
 
-    public static float Origami_GetTextHeight(SimError err)
+    public static float StickyFixes_GetTextHeight(SimError err)
     {
         return TextureRenderer.GetTextBounds(
             err.errorMessage,
             new Vector2(100, 100), Assets.fonts.crimson_13, TextAlignment.Center, 1f, 0.6f, 300f, float.MaxValue).Height;
     }
 
-    public static float Origami_GetBoxHeight(SimError err)
+    public static float StickyFixes_GetBoxHeight(SimError err)
     {
-        return Origami_GetTextHeight(err) + 136f;
+        return StickyFixes_GetTextHeight(err) + 136f;
     }
 
-    public static float Origami_GetBarOffset(SimError err)
+    public static float StickyFixes_GetBarOffset(SimError err)
     {
-        return Origami_GetTextHeight(err) + 96f;
+        return StickyFixes_GetTextHeight(err) + 96f;
     }
 
-    public static float Origami_GetErrorTextOffset(SimError err)
+    public static float StickyFixes_GetErrorTextOffset(SimError err)
     {
-        return Origami_GetTextHeight(err) / 2 + 38;
+        return StickyFixes_GetTextHeight(err) / 2 + 38;
     }
 }

@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using Quintessential;
 using Quintessential.Logging;
 
@@ -16,13 +18,19 @@ internal class StickyFixes : QuintessentialMod
     public override void LoadContent()
     {
         Atoms.LoadAtoms();
+        StickyFixesUtil.API.GenerateLUTs();
+        Instance.Log.Log(LogLevel.Info, string.Join(Environment.NewLine, StickyFixesUtil.API.DisposalErrorLUT.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
+        StickyFixesUtil.ExportManager.ExportAll();
         Instance.Log.Log(LogLevel.Info, "Sticky Fixes: Enemy bugs and oversights taken down!");
     }
     public override void LoadCompatContent()
     {
         Instance.Log.Log(LogLevel.Info, "Sticky Fixes: Cross-Compatability taken care of.");
     }
-    public override void FinaliseContent() { }
+    public override void FinaliseContent()
+    {
+        Instance.Log.Log(LogLevel.Info, string.Join(Environment.NewLine, StickyFixesUtil.API.DisposalErrorLUT.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
+    }
 
     public override void PostLoad() { }
     public override void Unload()
