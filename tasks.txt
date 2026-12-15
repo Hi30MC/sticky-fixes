@@ -1,0 +1,17 @@
+Tasks:
+* strings --onlyOnChange
+* intermediary --onlyOnChange
+* newMod -name "StickyFixes"
+* copy -toMod "StickyFixes" -from "/home/zephyr/Documents/code/opus/mod_dev/mods/sticky-fixes/modMeta.jsonc"
+* copy -toMod "StickyFixes" -from "/home/zephyr/Documents/code/opus/mod_dev/mods/sticky-fixes/StickyFixes/bin/Debug/net10.0/StickyFixes.dll"
+* copy -toMod "StickyFixes" -from "/home/zephyr/Documents/code/opus/mod_dev/mods/sticky-fixes/Content"
+
+* devMerge --onlyOnChange -id "stickyfixes" --mergeXML
+* merge --onlyOnChange --asNamed
+* export -name "StickyFixes" -outputPath "/home/zephyr/Documents/code/opus/mod_dev/mods/sticky-fixes/.builds"
+
+* run -args "-devEnv -pseudoLang" --attachDebugger --readLogs
+AutoExit:
+  true
+# CopyTasksPath:
+# /home/zephyr/Documents/code/opus/mod_dev/mods/sticky-fixes/

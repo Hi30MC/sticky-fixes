@@ -1,0 +1,6 @@
+.builds/*
+StickyFixes/bin/*
+StickyFixes/obj/*
+.builds
+#StickyFixes/StickyFixes.csproj
+#tasks.txt
