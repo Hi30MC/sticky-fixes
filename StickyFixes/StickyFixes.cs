@@ -1,0 +1,31 @@
+using Quintessential;
+using Quintessential.Logging;
+
+namespace StickyFixes;
+
+internal class StickyFixes : QuintessentialMod
+{
+    public override string ModId => "stickyfixes";
+    public static StickyFixes Instance { get; }
+
+    public override void Load()
+    {
+        Instance.Log.Log(LogLevel.Info, "Sticky Fixes: Loading slimeball cannons...");
+    }
+
+    public override void LoadContent()
+    {
+        Instance.Log.Log(LogLevel.Info, "Sticky Fixes: Enemy bugs and oversights taken down!");
+    }
+    public override void LoadCompatContent()
+    {
+        Instance.Log.Log(LogLevel.Info, "Sticky Fixes: Cross-Compatability taken care of.");
+    }
+    public override void FinaliseContent() { }
+
+    public override void PostLoad() { }
+    public override void Unload()
+    {
+        Instance.Log.Log(LogLevel.Info, "Sticky Faces: The war is over, until the next one!");
+    }
+}
