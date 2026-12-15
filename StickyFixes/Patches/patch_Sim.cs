@@ -66,7 +66,7 @@ class patch_Sim
     }
 
     private static void Origami_OnDisposal(Sim sim, AtomReference trashedAtomReference) {
-        if (trashedAtomReference.atomType.Equals(AtomTypes.mors))
+        if (trashedAtomReference.atomType.Equals(StickyFixes.Atoms.dummy))
         {
             SolutionEditorScreen p_ses = (SolutionEditorScreen) sim.solutionEditor;
             p_ses.HandleSimulationError(

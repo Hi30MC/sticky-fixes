@@ -15,6 +15,7 @@ internal class StickyFixes : QuintessentialMod
 
     public override void LoadContent()
     {
+        Atoms.LoadAtoms();
         Instance.Log.Log(LogLevel.Info, "Sticky Fixes: Enemy bugs and oversights taken down!");
     }
     public override void LoadCompatContent()
