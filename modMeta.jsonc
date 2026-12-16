@@ -1,6 +1,6 @@
 {
   "mod_id": "stickyfixes",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "mod_page_url": "https://github.com/Hi30MC/sticky-fixes",
   "dll": "StickyFixes.dll",
   "authors": ["Hi30MC (et al.)"],

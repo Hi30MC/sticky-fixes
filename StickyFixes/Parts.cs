@@ -20,7 +20,7 @@ internal static class Parts
             glyphHexes = new HexIndex[] { TipGlyph.TipCenter },
             permissionCategory = PuzzlePermissions.None,
             CustomPermissionCheck = perms => perms.Contains(StickyFixes.Instance.GetIdentifier("tip")),
-            tip = TipGlyph.tip,
+            tip = (Tip) (object) TipGlyph.tip,
         };
 
         StickyFixes.Instance.AddPartType((PartType) (object) TipPart, "tip", TipGlyph.Render);
