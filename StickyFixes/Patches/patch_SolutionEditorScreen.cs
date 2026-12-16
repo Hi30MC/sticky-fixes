@@ -15,7 +15,7 @@ class patch_SolutionEditorScreen
         // throw if method body is empty; nothing to check!
         if (!method.HasBody)
         {
-            throw new Exception("Unable to patch wasActivated reset. (no body)");
+            throw new Exception("[Sticky Fixes] Unable to patch. (no body)");
         }
 
         ILCursor cursor = new(new ILContext(method));

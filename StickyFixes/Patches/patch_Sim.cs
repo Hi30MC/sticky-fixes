@@ -22,7 +22,7 @@ class patch_Sim
         // throw if method body is empty; nothing to check!
         if (!method.HasBody)
         {
-            throw new Exception("Unable to patch wasActivated reset. (no body)");
+            throw new Exception("[Sticky Fixes] Unable to patch. (no body)");
         }
 
         ILCursor cursor = new(new ILContext(method));
@@ -43,7 +43,7 @@ class patch_Sim
             instr => instr.MatchCallvirt("Sim", "GetAtomReference"),
             instr => instr.MatchLdloca(out atomReference)
         );
-        if (atomReference == 0) throw new SystemException("Sticky Fixes: Failed to find atomReference stack position. If you are seeing this, scream at me (hi30), please!!!!");
+        if (atomReference == 0) throw new SystemException("[Sticky Fixes] Failed to find atomReference stack position. If you are seeing this, scream at me (hi30), please!!!!");
 
         // go to ~ IL_16b5: `ldstr "om:indisposable"`
         cursor.TryGotoNext(MoveType.After,
