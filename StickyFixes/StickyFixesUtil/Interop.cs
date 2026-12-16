@@ -23,5 +23,6 @@ public class ExportManager
     public static class APIExports
     {
         public static Dictionary<AtomType, string> GetDisposalErrorLUT() => API.DisposalErrorLUT;
+        public static void GetAddGenericDisposalError(AtomType atom_type) => API.AddGenericDisposalError(atom_type);
     }
 }

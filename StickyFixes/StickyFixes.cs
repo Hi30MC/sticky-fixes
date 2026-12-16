@@ -17,6 +17,7 @@ internal class StickyFixes : QuintessentialMod
 
     public override void LoadContent()
     {
+        Parts.AddPartTypes();
         Atoms.LoadAtoms();
         StickyFixesUtil.API.GenerateLUTs();
         Instance.Log.Log(LogLevel.Info, string.Join(Environment.NewLine, StickyFixesUtil.API.DisposalErrorLUT.Select(kvp => $"{kvp.Key}: {kvp.Value}")));

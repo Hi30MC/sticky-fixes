@@ -15,4 +15,9 @@ public static class API
     {
         DisposalErrorLUT.Add(StickyFixes.Atoms.dummy, StickyFixes.StickyFixes.Instance.Translate("parts.disposal_error"));
     }
+
+    public static void AddGenericDisposalError(AtomType atom_type)
+    {
+        DisposalErrorLUT.Add(atom_type, StickyFixes.StickyFixes.Instance.Translate("parts.disposal_generic"));
+    }
 }

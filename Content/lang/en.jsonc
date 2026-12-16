@@ -9,7 +9,20 @@
       }
     },
     "parts" : {
+      "tip" : {
+          "" : "Tip Glyph",
+          "description" : "Debugging glyph for glyph tip mechanic."
+      },
       "disposal_error" : "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "disposal_generic" : "The universe has gotten angry at your littering."
     },
+    "permission_sections": "Sticky Fixes",
+    "permissions": {
+      "tip" : "Tip Glyph",
+    },
+    "tip_glyph_tip": {
+      "name" : "tip glyph tip",
+      "desc" : "lorem ipsum dolor sin amet",
+    }
   }
 }
