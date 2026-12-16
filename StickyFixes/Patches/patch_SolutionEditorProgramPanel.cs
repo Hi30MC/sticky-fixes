@@ -12,13 +12,6 @@ using MonoMod.Utils;
 
 class patch_SolutionEditorProgramPanel
 {
-    public static Dictionary<PartType, Tip> PartTipDictionary = [];
-
-    public static void AddPartTip(PartType partType, Tip tip)
-    {
-        PartTipDictionary.Add(partType, tip);
-    }
-
     [MonoModILInject("RenderFrame")]
     public static void PatchRenderFrame(MethodDefinition method, CustomAttribute attribute)
     {
